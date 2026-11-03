@@ -9,8 +9,8 @@
   pkgs,
   ...
 }: let
-  dot_config = "${config.home.homeDirectory}/dots/dot_config/";
-  ln_conf = path: config.lib.file.mkOutOfStoreSymlink "${dot_config}/${path}";
+  ln_conf = path: config.lib.file.mkOutOfStoreSymlink
+    "${config.xdg.userDirs.projects}/dots/dot_config/${path}";
 in {
   imports = [
     ./games.nix
