@@ -1,6 +1,10 @@
 { pkgs, ... }:
 {
   home.packages = with pkgs; [
+    # chess
+    gnome-chess
+    stockfish
+
     lutris
     winetricks
 
