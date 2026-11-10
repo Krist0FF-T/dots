@@ -13,13 +13,16 @@ local FOCUS = true
 
 local function mkSpecial(name, bind, command, window_size)
     local mod = "SUPER"
+    local ws_name = "special:" .. name
     hl.bind(mod .. " + " .. bind, hl.dsp.workspace.toggle_special(name))
-    hl.bind(mod .. " + SHIFT + " .. bind, hl.dsp.window.move({ workspace = "special:"..name }))
+    hl.bind(mod .. " + SHIFT + " .. bind, hl.dsp.window.move({ workspace = ws_name}))
 
-    hl.workspace_rule({
-        workspace = "special:" .. name,
-        on_created_empty = command
-    })
+    hl.on("workspace.created", function(ws)
+        if ws.name == ws_name and ws.is_empty then
+            hl.exec_cmd(command)
+        end
+    end)
+
     hl.window_rule({
         match = {workspace = "special:" .. name},
         float = true,
