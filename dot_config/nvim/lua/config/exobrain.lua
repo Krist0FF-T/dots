@@ -6,11 +6,25 @@ local namespace = vim.api.nvim_create_namespace("exobrain")
 
 local function jump_to_present()
     local lines = vim.api.nvim_buf_get_lines(0, 0, -1, false)
-    -- vim.fn.system("notify-send log 'jumping to present'")
+    local now = os.time()
 
     for i, line in ipairs(lines) do
-        if vim.trim(line) == "---" then
-            vim.api.nvim_win_set_cursor(0, { i, 100 })
+        -- TODO: function to extract timestamp from a line
+        local date = line:match("^(# %d%d%d%d%-%d%d%-%d%d)$")
+        if date then
+            local year, month, day = date:match("(%d+)-(%d+)-(%d+)")
+
+            local timestamp = os.time({
+                year = year,
+                month = month,
+                day = day,
+            })
+
+            if timestamp > now then
+                -- TODO: jump to first non-empty line above instead of a constant
+                vim.api.nvim_win_set_cursor(0, { i-2, 100 })
+                break
+            end
         end
     end
 end
