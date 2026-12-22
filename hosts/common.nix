@@ -21,7 +21,11 @@
   # services.tumbler.enable = true; # thumbnailer
   services.gvfs.enable = true;
 
+  documentation.dev.enable = true;
+
   environment.systemPackages = with pkgs; [
+    man-pages
+    man-pages-posix
     waypipe
     gpu-screen-recorder-gtk
     tmux

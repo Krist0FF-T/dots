@@ -11,13 +11,16 @@ hl.bind(mod .. " + RETURN", hl.dsp.exec_cmd("foot"), { repeating = true })
 hl.bind(mod .. " + SHIFT + RETURN", hl.dsp.exec_cmd("foot qalc"))
 hl.bind(mod .. " + E", hl.dsp.exec_cmd("foot yazi"))
 hl.bind(mod .. " + SHIFT + E", hl.dsp.exec_cmd("thunar"))
-hl.bind(mod .. " + W", hl.dsp.exec_cmd("firefox -p"))
+-- TODO: wofi + firefox - fuzzy-find bookmarks, search if not a match
+-- hl.bind(mod .. " + W", hl.dsp.exec_cmd("firefox"))
 hl.bind(mod .. " + M", hl.dsp.exec_cmd("foot mpv $(wl-paste)"))
 hl.bind(mod .. " + B", hl.dsp.exec_cmd("qs ipc call osd toggle"))
 hl.bind(mod .. " + SHIFT + B", hl.dsp.exec_cmd("pkill waybar || waybar"))
 hl.bind(mod .. " + R", hl.dsp.exec_cmd("pkill wofi || wofi --show drun"))
 hl.bind(mod .. " + C", hl.dsp.exec_cmd("pkill hyprpicker || hyprpicker -a"))
 hl.bind(mod .. " + V", hl.dsp.exec_cmd("pkill hyprpaper || hyprpaper"))
+hl.bind(mod .. " + KP_Add", hl.dsp.exec_cmd("gnome-pomodoro --extend"))
+hl.bind(mod .. " + F4", hl.dsp.exec_cmd("mpc next"))
 
 -- toggle internal monitor
 -- TODO: disable automatically when an external monitor is connected

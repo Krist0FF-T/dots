@@ -5,6 +5,18 @@
     gnome-chess
     stockfish
 
+    # go
+    kdePackages.kigo # frontend
+    gnugo # engine
+
+    # small gnome games
+    gnome-mines
+    gnome-klotski
+    gnome-sudoku
+    gnome-2048
+    gnome-nibbles # multiplayer snake
+    # todo: explore more!
+
     lutris
     winetricks
 

@@ -130,8 +130,8 @@
 
         "browser.contentblocking.category" = "strict";
         "media.eme.enabled" = false; # DRM
-        "privacy.fingerprintingProtection" = true;
-        "privacy.fingerprintingProtection.overrides" = "+AllTargets,-CSSPrefersColorScheme";
+        # "privacy.fingerprintingProtection" = true;
+        # "privacy.fingerprintingProtection.overrides" = "+AllTargets,-CSSPrefersColorScheme";
         "dom.security.https_only_mode" = true;
 
         # telemetry

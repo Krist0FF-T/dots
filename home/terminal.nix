@@ -30,6 +30,8 @@
     microfetch
     cowsay
     cava
+    tty-clock # > tty-clock -cs
+    morse-linux # > morse -w12 "lorem ipsum"
     # sl figlet toilet lolcat # some more
 
     nmap
@@ -49,6 +51,8 @@
       bind -n M-l select-pane -R
       set -g status-bg black
       set -g status-fg gray
+      set -g set-titles on
+      set -g set-titles-string "#{pane_title}"
 
       bind -T root M-1  select-window -t 1
       bind -T root M-2  select-window -t 2

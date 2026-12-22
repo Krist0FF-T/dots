@@ -6,11 +6,12 @@ import Quickshell
 Row {
     id: root
     spacing: 2
-    visible: false
+    visible: true
 
     Timer {
         id: hideTimer
         interval: 1500
+        running: true
         onTriggered: root.visible = false
     }
 

@@ -30,7 +30,7 @@ local function mkSpecial(name, bind, command, window_size)
     })
 end
 
-mkSpecial("calendar", "period", "foot ikhal")
+mkSpecial("calendar", "period", "foot -H cal -m -3", {860, 280})
 mkSpecial("log", "comma", "foot -D ~/Documents/exobrain nvim log/year_2026_27.md")
 mkSpecial("calculator", "minus", "foot qalc")
 mkSpecial("btop", "s", "foot btop")
@@ -98,20 +98,17 @@ hl.env("_JAVA_AWT_WM_NONREPARENTING", "1")
 
 -- Autostart
 hl.on("hyprland.start", function()
-    hl.exec_cmd("hyprpaper") -- wallpaper daemon
+    -- hl.exec_cmd("hyprpaper") -- wallpaper daemon
     hl.exec_cmd("qs") -- quickshell - custom widgets
-    -- hl.exec_cmd("waybar") -- TODO: custom quickshell bar
-    -- TODO: switch to gammastep for automatic temperature based on sun position
     hl.exec_cmd("hyprsunset")
     hl.exec_cmd("fcitx5") -- for different writing systems (jp, zh, ru)
-    -- hl.exec_cmd("nm-applet")
     hl.exec_cmd("dunst") -- notification daemon - TODO: custom in quickshell (low priority)
     hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
     hl.exec_cmd("systemctl --user start hyprpolkitagent") -- elevated prileges
     hl.exec_cmd("aw-server")
     hl.exec_cmd("awatcher")
 
-    hl.exec_cmd("firefox", { workspace = 1 })
+    -- hl.exec_cmd("firefox", { workspace = 1 })
     hl.exec_cmd("foot", { workspace = 2 })
     hl.exec_cmd("foot rmpc", { workspace = 10 })
     hl.exec_cmd("gnome-pomodoro", { workspace = 10 })
@@ -161,7 +158,8 @@ hl.config({ decoration = {
 hl.config({
   misc = {
     force_default_wallpaper = 0,
-    disable_hyprland_logo = 1,
+    disable_hyprland_logo = true,
+    disable_splash_rendering = true,
     -- background_color = "#ff0000"
     -- mouse_move_enables_dmps = true, -- FIX
     key_press_enables_dpms = true,

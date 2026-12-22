@@ -5,10 +5,10 @@ import qs.services
 StyledText {
     id: clock
     visible: (
-        DateTime.date.getMinutes() % (flash ? 1 : 5) == 0 &&
+        DateTime.date.getMinutes() % (flash ? 1 : 30) == 0 &&
         DateTime.date.getSeconds() < 5
     )
-    property bool flash: 20 <= DateTime.date.getHours()
+    property bool flash: 21 <= DateTime.date.getHours()
 
     color: {
         if (!flash) {

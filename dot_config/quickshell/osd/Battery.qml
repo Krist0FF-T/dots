@@ -11,7 +11,7 @@ StyledText {
     readonly property int percentage: Math.round(device.percentage * 100)
 
     visible: (
-        DateTime.date.getMinutes() % 5 == 0 &&
+        DateTime.date.getMinutes() % 10 == 0 &&
         DateTime.date.getSeconds() < 5 && (
             (device.state == UPowerDeviceState.Discharging && percentage <= 30)
             || (device.state == UPowerDeviceState.Charging && percentage >= 80)

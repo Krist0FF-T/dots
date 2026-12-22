@@ -20,9 +20,6 @@ in {
     ./theming.nix
   ];
 
-  home.username = "gyk";
-  home.homeDirectory = "/home/gyk";
-
   xdg.enable = true;
   xdg.userDirs = {
     enable = true;
@@ -55,12 +52,12 @@ in {
     kiwix # for offline wikipedia and more
     # freetube # yt frontend with local playlists, history, ..
     gnome-pomodoro
-    activitywatch
+    # activitywatch
+    aw-server-rust
     awatcher # wayland watcher for AW
     transmission_4-gtk
     digital # logisim-like electronics sim
     wordnet # offline word definitions
-    wiremix # pipewire mixer
 
     # creative
     # godot # game engine
@@ -91,7 +88,7 @@ in {
     mpc
     rmpc
     # pavucontrol
-    wiremix
+    wiremix # pipewire mixer
     imagemagick
 
     gnome-clocks
@@ -127,11 +124,6 @@ in {
   };
 
   services.hypridle.enable = true;
-
-  # programs.direnv = {
-  #   enable = true;
-  #   # nix-direnv.enable = true;
-  # };
 
   # Nicely reload system units when changing configs
   systemd.user.startServices = "sd-switch";
