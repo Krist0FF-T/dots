@@ -44,10 +44,10 @@ vim.keymap.set("n", "L", vim.cmd.bnext)
 vim.keymap.set("n", "<C-q>", vim.cmd.bwipe)
 
 -- git
-vim.keymap.set({ "n", "v" }, "<leader>hs", function() require("gitsigns").stage_hunk() end)
-vim.keymap.set({ "n", "v" }, "<leader>hr", function() require("gitsigns").reset_hunk() end)
-vim.keymap.set({ "n", "v" }, "<leader>hp", function() require("gitsigns").preview_hunk() end)
--- TODO: hunk diff w "<leader>ph"
+local gitsigns = require("gitsigns")
+vim.keymap.set({ "n", "v" }, "<leader>hs", gitsigns.stage_hunk)
+vim.keymap.set({ "n", "v" }, "<leader>hr", gitsigns.reset_hunk)
+vim.keymap.set({ "n", "v" }, "<leader>hd", gitsigns.preview_hunk)
 
 -- match helix
 vim.keymap.set("n", "gs", "_")

@@ -1,6 +1,10 @@
 
 local lsp_specs = {
-    basedpyright = {},
+    basedpyright = {
+        settings = { basedpyright = { analysis = {
+            typeCheckingMode = "basic"
+        }}}
+    },
     clangd = {},
     qmlls = {},
     astro = {},

@@ -15,7 +15,11 @@ require("snacks").setup({
 
 require("which-key").setup({ preset = "helix" })
 
-require("bufferline").setup({})
+require("bufferline").setup({
+    options = {
+        always_show_bufferline = false,
+    }
+})
 
 require("mini.ai").setup({})
 require("nvim-autopairs").setup({})

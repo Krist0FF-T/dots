@@ -1,6 +1,5 @@
 
 -- TODO:
--- - undo tree
 -- - snippets w luasnip or some other
 -- - completion w blink.cmp or nvim-cmp
 
@@ -20,7 +19,6 @@ vim.pack.add({
     --- mini.nvim
     "https://github.com/nvim-mini/mini.icons", -- icons
     "https://github.com/nvim-mini/mini.ai", -- `daf` and stuff
-    -- "https://github.com/nvim-mini/mini.surround", -- conflicts w "s" ("xi")
 
     --- ai (fun to mess around with sometimes)
     -- "https://github.com/zbirenbaum/copilot.lua",
