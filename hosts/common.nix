@@ -36,6 +36,19 @@
     usbutils # lsusb
   ];
 
+  # sleep protector
+  systemd.timers."daily-shutdown" = {
+   wantedBy = [ "timers.target" ];
+   timerConfig.OnCalendar = "*-*-* 21,22,23:00,30";
+  };
+  systemd.services."daily-shutdown" = {
+    description = "Daily shutdown";
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "${pkgs.systemd}/bin/systemctl poweroff";
+    };
+  };
+
   fonts.packages = with pkgs; [
     nerd-fonts.caskaydia-mono
     noto-fonts
