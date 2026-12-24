@@ -34,6 +34,7 @@ in {
   xdg.configFile = {
     # TODO: for each, `x.source = ln x`
     "nvim".source = ln_conf "nvim";
+    "tmux".source = ln_conf "tmux";
     "quickshell".source = ln_conf "quickshell";
     "hypr".source = ln_conf "hypr";
     "foot".source = ln_conf "foot";
